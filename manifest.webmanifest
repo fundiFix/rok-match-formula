@@ -1,0 +1,18 @@
+{
+  "name": "ROK MATCH FORMULA",
+  "short_name": "ROK MATCH",
+  "description": "Uchambuzi wa mechi kwa formula ya herufi A-Z.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5fa",
+  "theme_color": "#101d35",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
