@@ -86,18 +86,18 @@ th,td{padding:8px;text-align:left;border-bottom:1px solid #e2e8f0}th{color:var(-
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-const popularTeams = ["Chelsea","Liverpool","Manchester United","Arsenal","Manchester City","Tottenham","Real Madrid","Barcelona","Bayern Munich","Juventus","PSG","Simba","Yanga","Young Africans","Azam FC"];
+var $ = function(id){ return document.getElementById(id); };
+var popularTeams = ["Chelsea","Liverpool","Manchester United","Arsenal","Manchester City","Tottenham","Real Madrid","Barcelona","Bayern Munich","Juventus","PSG","Simba","Yanga","Young Africans","Azam FC"];
 
-function cleanName(s){return (s||"").toUpperCase().replace(/[^A-Z]/g,"")}
-function letterValue(c){return c.charCodeAt(0)-64}
-function isEven(n){return n%2===0}
-function getUser(){try{return JSON.parse(localStorage.getItem("rokUser")||"null")}catch{return null}}
-function setUser(u){localStorage.setItem("rokUser",JSON.stringify(u))}
-function clearUser(){localStorage.removeItem("rokUser")}
+function cleanName(s){ return (s||"").toUpperCase().replace(/[^A-Z]/g,""); }
+function letterValue(c){ return c.charCodeAt(0)-64; }
+function isEven(n){ return n%2===0; }
+function getUser(){ try{ return JSON.parse(localStorage.getItem("rokUser")||"null"); }catch(e){ return null; } }
+function setUser(u){ localStorage.setItem("rokUser", JSON.stringify(u)); }
+function clearUser(){ localStorage.removeItem("rokUser"); }
 
 function showMain(){
-  const user = getUser();
+  var user = getUser();
   if(!user || !user.name){
     $("regScreen").classList.remove("hidden");
     $("mainApp").classList.add("hidden");
@@ -109,38 +109,39 @@ function showMain(){
   loadHistory();
 }
 
-function run(a,b,date){
-  const A = cleanName(a), B = cleanName(b);
+function run(a, b, date){
+  var A = cleanName(a), B = cleanName(b);
   if(!A || !B) throw new Error("Andika majina ya timu kwa herufi A–Z.");
   if(!Number.isInteger(date) || date<1 || date>31) throw new Error("Weka tarehe kati ya 1 na 31.");
-  let sumA=0, sumB=0, rows=[], decision=null;
-  const max = Math.min(A.length, B.length);
-  for(let i=0; i<max; i++){
+  var sumA=0, sumB=0, rows=[], decision=null;
+  var max = Math.min(A.length, B.length);
+  for(var i=0; i<max; i++){
     sumA += letterValue(A[i]);
     sumB += letterValue(B[i]);
-    const same = isEven(sumA) === isEven(sumB);
-    rows.push({step:i+1, partA:A.slice(0,i+1), sumA, partB:B.slice(0,i+1), sumB, same});
+    var same = isEven(sumA) === isEven(sumB);
+    rows.push({step:i+1, partA:A.slice(0,i+1), sumA:sumA, partB:B.slice(0,i+1), sumB:sumB, same:same});
     if(!same){
       decision = {step:i+1, baseA:sumA, baseB:sumB, finalA:sumA+date, finalB:sumB+date};
       break;
     }
   }
-  if(!decision) return {A, B, date, rows, tie:true};
-  const aEven = isEven(decision.finalA), bEven = isEven(decision.finalB);
-  if(aEven === bEven) return {A, B, date, rows, decision, tie:true};
-  return {A, B, date, rows, decision, winner: aEven ? A : B};
+  if(!decision) return {A:A, B:B, date:date, rows:rows, tie:true};
+  var aEven = isEven(decision.finalA), bEven = isEven(decision.finalB);
+  if(aEven === bEven) return {A:A, B:B, date:date, rows:rows, decision:decision, tie:true};
+  return {A:A, B:B, date:date, rows:rows, decision:decision, winner: aEven ? A : B};
 }
 
 function render(r){
-  let html = '<div class="result-box"><div style="font-size:13px;opacity:.8">Mshindi</div><div class="winner">'+(r.winner||"HAKUNA MSHINDI")+'</div></div>';
+  var html = '<div class="result-box"><div style="font-size:13px;opacity:.8">Mshindi</div><div class="winner">'+(r.winner||"HAKUNA MSHINDI")+'</div></div>';
   html += '<table><thead><tr><th>Hatua</th><th>'+r.A+'</th><th>'+r.B+'</th></tr></thead><tbody>';
-  for(const x of r.rows){
+  for(var i=0; i<r.rows.length; i++){
+    var x = r.rows[i];
     html += '<tr><td>'+x.step+'</td><td>'+x.partA+'='+x.sumA+' <span class="pill '+(isEven(x.sumA)?"even":"odd")+'">'+(isEven(x.sumA)?"Even":"Odd")+'</span></td>';
     html += '<td>'+x.partB+'='+x.sumB+' <span class="pill '+(isEven(x.sumB)?"even":"odd")+'">'+(isEven(x.sumB)?"Even":"Odd")+'</span></td></tr>';
   }
   html += '</tbody></table>';
   if(r.decision){
-    const d = r.decision;
+    var d = r.decision;
     html += '<table><tr><td>'+r.A+': '+d.baseA+'+'+r.date+'</td><td><b>'+d.finalA+'</b></td></tr>';
     html += '<tr><td>'+r.B+': '+d.baseB+'+'+r.date+'</td><td><b>'+d.finalB+'</b></td></tr></table>';
   }
@@ -149,21 +150,22 @@ function render(r){
 }
 
 function loadHistory(){
-  const user = getUser();
-  const key = user ? "rokHistory_"+cleanName(user.name) : "rokMatchHistory";
-  const h = JSON.parse(localStorage.getItem(key)||"[]");
+  var user = getUser();
+  var key = user ? "rokHistory_"+cleanName(user.name) : "rokMatchHistory";
+  var h = JSON.parse(localStorage.getItem(key)||"[]");
   if(!h.length){ $("history").innerHTML = '<p class="note">Hakuna historia.</p>'; return; }
-  let html = "";
-  h.forEach((x,i) => {
+  var html = "";
+  for(var i=0; i<h.length; i++){
+    var x = h[i];
     html += '<div class="history-item"><div><b>'+x.A+' vs '+x.B+'</b> · '+x.date+'<br><span class="note">'+(x.winner?"Mshindi: "+x.winner:"Hakuna mshindi")+'</span></div>';
     html += '<button class="btn btn-secondary btn-small" onclick="deleteItem('+i+')">✕</button></div>';
-  });
+  }
   $("history").innerHTML = html;
 }
 function deleteItem(i){
-  const user = getUser();
-  const key = user ? "rokHistory_"+cleanName(user.name) : "rokMatchHistory";
-  let h = JSON.parse(localStorage.getItem(key)||"[]");
+  var user = getUser();
+  var key = user ? "rokHistory_"+cleanName(user.name) : "rokMatchHistory";
+  var h = JSON.parse(localStorage.getItem(key)||"[]");
   h.splice(i,1);
   localStorage.setItem(key, JSON.stringify(h));
   loadHistory();
@@ -171,10 +173,11 @@ function deleteItem(i){
 window.deleteItem = deleteItem;
 
 function renderQuickTeams(){
-  let html = "";
-  popularTeams.forEach(t => {
+  var html = "";
+  for(var i=0; i<popularTeams.length; i++){
+    var t = popularTeams[i];
     html += '<button type="button" onclick="fillTeam(\''+t+'\')">'+t+'</button>';
-  });
+  }
   $("quickTeams").innerHTML = html;
 }
 function fillTeam(name){
@@ -183,41 +186,41 @@ function fillTeam(name){
   else $("teamA").value = name;
 }
 
-$("doRegister").onclick = () => {
-  const name = $("regName").value.trim();
+$("doRegister").onclick = function(){
+  var name = $("regName").value.trim();
   if(!name || name.length < 2){ alert("Andika jina."); return; }
-  setUser({name, phone: $("regPhone").value.trim(), registeredAt: Date.now()});
+  setUser({name: name, phone: $("regPhone").value.trim(), registeredAt: Date.now()});
   showMain();
 };
-$("logoutBtn").onclick = () => { if(confirm("Unataka kutoka?")){ clearUser(); showMain(); } };
+$("logoutBtn").onclick = function(){ if(confirm("Unataka kutoka?")){ clearUser(); showMain(); } };
 
 $("matchDate").value = new Date().getDate();
-$("analyse").onclick = () => {
+$("analyse").onclick = function(){
   try{
-    const r = run($("teamA").value, \( ("teamB").value, Number( \)("matchDate").value));
+    var r = run($("teamA").value, \( ("teamB").value, Number( \)("matchDate").value));
     render(r);
-    const user = getUser();
-    const key = user ? "rokHistory_"+cleanName(user.name) : "rokMatchHistory";
-    let h = JSON.parse(localStorage.getItem(key)||"[]");
+    var user = getUser();
+    var key = user ? "rokHistory_"+cleanName(user.name) : "rokMatchHistory";
+    var h = JSON.parse(localStorage.getItem(key)||"[]");
     h.unshift({A:r.A, B:r.B, date:r.date, winner:r.winner||null});
     localStorage.setItem(key, JSON.stringify(h.slice(0,50)));
     loadHistory();
     $("output").scrollIntoView({behavior:"smooth"});
   }catch(e){ alert(e.message); }
 };
-$("clearHistory").onclick = () => {
+$("clearHistory").onclick = function(){
   if(confirm("Futa historia?")){
-    const user = getUser();
-    const key = user ? "rokHistory_"+cleanName(user.name) : "rokMatchHistory";
+    var user = getUser();
+    var key = user ? "rokHistory_"+cleanName(user.name) : "rokMatchHistory";
     localStorage.removeItem(key);
     loadHistory();
   }
 };
 if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost"))
-  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  navigator.serviceWorker.register("./sw.js").catch(function(){});
 
 renderQuickTeams();
 showMain();
 </script>
 </body>
-</html>
+  </html>
