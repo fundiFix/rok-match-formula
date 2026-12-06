@@ -197,7 +197,7 @@ $("logoutBtn").onclick = function(){ if(confirm("Unataka kutoka?")){ clearUser()
 $("matchDate").value = new Date().getDate();
 $("analyse").onclick = function(){
   try{
-    var r = run(("teamA").value, \( ("teamB").value, Number( \)("matchDate").value));
+    var r = run(document.getElementById("teamA").value, document.getElementById("teamB").value, Number(document.getElementById("matchDate").value));
     render(r);
     var user = getUser();
     var key = user ? "rokHistory_"+cleanName(user.name) : "rokMatchHistory";
