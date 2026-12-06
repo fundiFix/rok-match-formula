@@ -2,50 +2,37 @@
 <html lang="sw">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f172a">
-<meta name="description" content="ROK MATCH FORMULA">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>ROK MATCH FORMULA</title>
 <style>
-:root {
-  --bg: #f1f5f9; --card: #fff; --text: #0f172a; --muted: #64748b;
-  --primary: #1e3a8a; --radius: 16px; --shadow: 0 4px 20px rgba(15,23,42,.08);
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; }
-}
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
-.header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: white; padding: 24px 20px 36px; text-align: center; position: relative; }
-.brand { font-size: 11px; letter-spacing: 3px; opacity: .7; }
-h1 { margin: 6px 0 2px; font-size: 26px; }
-.user-bar { position: absolute; top: 12px; right: 12px; font-size: 12px; display: flex; align-items: center; gap: 8px; }
-.container { max-width: 680px; margin: -20px auto 0; padding: 0 16px 40px; }
-.card { background: var(--card); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
-label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; color: var(--muted); }
-input { width: 100%; padding: 14px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 16px; background: var(--card); color: var(--text); }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-@media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
-.btn { border: none; border-radius: 12px; padding: 14px 18px; font-size: 16px; font-weight: 700; cursor: pointer; }
-.btn-primary { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; width: 100%; margin-top: 16px; }
-.btn-secondary { background: #e2e8f0; color: #1e293b; padding: 8px 14px; font-size: 14px; }
-.btn-small { padding: 6px 10px; font-size: 12px; }
-.quick-teams { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.quick-teams button { padding: 6px 12px; font-size: 13px; border-radius: 20px; background: #f1f5f9; border: 1px solid #e2e8f0; color: #334155; cursor: pointer; }
-.result-box { text-align: center; padding: 22px; border-radius: 16px; background: linear-gradient(135deg, #0f172a, #1e3a8a); color: white; margin-bottom: 14px; }
-.result-box .winner { font-size: 30px; font-weight: 900; margin: 6px 0; }
-.pill { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-.even { background: #d1fae5; color: #065f46; }
-.odd { background: #ffedd5; color: #9a3412; }
-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
-th, td { padding: 8px; text-align: left; border-bottom: 1px solid #e2e8f0; }
-th { color: var(--muted); font-size: 12px; }
-.history-item { padding: 10px 0; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
-.hidden { display: none !important; }
-.note { font-size: 13px; color: var(--muted); }
+:root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text)}
+.header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:white;padding:24px 20px 36px;text-align:center;position:relative}
+.brand{font-size:11px;letter-spacing:3px;opacity:.7}h1{margin:6px 0 2px;font-size:26px}
+.user-bar{position:absolute;top:12px;right:12px;font-size:12px;display:flex;align-items:center;gap:8px}
+.container{max-width:680px;margin:-20px auto 0;padding:0 16px 40px}
+.card{background:var(--card);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 20px rgba(15,23,42,.08)}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px;color:var(--muted)}
+input{width:100%;padding:14px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px;background:var(--card);color:var(--text)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.btn{border:none;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:white;width:100%;margin-top:16px}
+.btn-secondary{background:#e2e8f0;color:#1e293b;padding:8px 14px;font-size:14px}
+.btn-small{padding:6px 10px;font-size:12px}
+.quick-teams{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.quick-teams button{padding:6px 12px;font-size:13px;border-radius:20px;background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;cursor:pointer}
+.result-box{text-align:center;padding:22px;border-radius:16px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:white;margin-bottom:14px}
+.result-box .winner{font-size:30px;font-weight:900;margin:6px 0}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.even{background:#d1fae5;color:#065f46}.odd{background:#ffedd5;color:#9a3412}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{padding:8px;text-align:left;border-bottom:1px solid #e2e8f0}th{color:var(--muted);font-size:12px}
+.history-item{padding:10px 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center}
+.hidden{display:none!important}.note{font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -110,98 +97,127 @@ function setUser(u){localStorage.setItem("rokUser",JSON.stringify(u))}
 function clearUser(){localStorage.removeItem("rokUser")}
 
 function showMain(){
-  const user=getUser();
-  if(!user||!user.name){\( ("regScreen").classList.remove("hidden"); \)("mainApp").classList.add("hidden");return}
-  \( ("regScreen").classList.add("hidden"); \)("mainApp").classList.remove("hidden");
-  $("userNameDisplay").textContent=user.name.split(" ")[0];
+  const user = getUser();
+  if(!user || !user.name){
+    $("regScreen").classList.remove("hidden");
+    $("mainApp").classList.add("hidden");
+    return;
+  }
+  $("regScreen").classList.add("hidden");
+  $("mainApp").classList.remove("hidden");
+  $("userNameDisplay").textContent = user.name.split(" ")[0];
   loadHistory();
 }
 
 function run(a,b,date){
-  const A=cleanName(a),B=cleanName(b);
-  if(!A||!B)throw new Error("Andika majina ya timu kwa herufi A–Z.");
-  if(!Number.isInteger(date)||date<1||date>31)throw new Error("Weka tarehe kati ya 1 na 31.");
-  let sumA=0,sumB=0,rows=[],decision=null;
-  const max=Math.min(A.length,B.length);
-  for(let i=0;i<max;i++){
-    sumA+=letterValue(A[i]);sumB+=letterValue(B[i]);
-    const same=isEven(sumA)===isEven(sumB);
-    rows.push({step:i+1,partA:A.slice(0,i+1),sumA,partB:B.slice(0,i+1),sumB,same});
-    if(!same){decision={step:i+1,baseA:sumA,baseB:sumB,finalA:sumA+date,finalB:sumB+date};break}
+  const A = cleanName(a), B = cleanName(b);
+  if(!A || !B) throw new Error("Andika majina ya timu kwa herufi A–Z.");
+  if(!Number.isInteger(date) || date<1 || date>31) throw new Error("Weka tarehe kati ya 1 na 31.");
+  let sumA=0, sumB=0, rows=[], decision=null;
+  const max = Math.min(A.length, B.length);
+  for(let i=0; i<max; i++){
+    sumA += letterValue(A[i]);
+    sumB += letterValue(B[i]);
+    const same = isEven(sumA) === isEven(sumB);
+    rows.push({step:i+1, partA:A.slice(0,i+1), sumA, partB:B.slice(0,i+1), sumB, same});
+    if(!same){
+      decision = {step:i+1, baseA:sumA, baseB:sumB, finalA:sumA+date, finalB:sumB+date};
+      break;
+    }
   }
-  if(!decision)return {A,B,date,rows,tie:true};
-  const aEven=isEven(decision.finalA),bEven=isEven(decision.finalB);
-  if(aEven===bEven)return {A,B,date,rows,decision,tie:true};
-  return {A,B,date,rows,decision,winner:aEven?A:B};
+  if(!decision) return {A, B, date, rows, tie:true};
+  const aEven = isEven(decision.finalA), bEven = isEven(decision.finalB);
+  if(aEven === bEven) return {A, B, date, rows, decision, tie:true};
+  return {A, B, date, rows, decision, winner: aEven ? A : B};
 }
 
 function render(r){
-  let html=`<div class="result-box"><div style="font-size:13px;opacity:.8">Mshindi</div><div class="winner">${r.winner||"HAKUNA MSHINDI"}</div></div>`;
-  html+=`<table><thead><tr><th>Hatua</th><th>\( {r.A}</th><th> \){r.B}</th></tr></thead><tbody>`;
+  let html = '<div class="result-box"><div style="font-size:13px;opacity:.8">Mshindi</div><div class="winner">'+(r.winner||"HAKUNA MSHINDI")+'</div></div>';
+  html += '<table><thead><tr><th>Hatua</th><th>'+r.A+'</th><th>'+r.B+'</th></tr></thead><tbody>';
   for(const x of r.rows){
-    html+=`<tr><td>\( {x.step}</td><td> \){x.partA}=${x.sumA} <span class="pill \( {isEven(x.sumA)?"even":"odd"}"> \){isEven(x.sumA)?"Even":"Odd"}</span></td><td>\( {x.partB}= \){x.sumB} <span class="pill \( {isEven(x.sumB)?"even":"odd"}"> \){isEven(x.sumB)?"Even":"Odd"}</span></td></tr>`;
+    html += '<tr><td>'+x.step+'</td><td>'+x.partA+'='+x.sumA+' <span class="pill '+(isEven(x.sumA)?"even":"odd")+'">'+(isEven(x.sumA)?"Even":"Odd")+'</span></td>';
+    html += '<td>'+x.partB+'='+x.sumB+' <span class="pill '+(isEven(x.sumB)?"even":"odd")+'">'+(isEven(x.sumB)?"Even":"Odd")+'</span></td></tr>';
   }
-  html+="</tbody></table>";
+  html += '</tbody></table>';
   if(r.decision){
-    const d=r.decision;
-    html+=`<table><tr><td>${r.A}: \( {d.baseA}+ \){r.date}</td><td><b>\( {d.finalA}</b></td></tr><tr><td> \){r.B}: \( {d.baseB}+ \){r.date}</td><td><b>${d.finalB}</b></td></tr></table>`;
+    const d = r.decision;
+    html += '<table><tr><td>'+r.A+': '+d.baseA+'+'+r.date+'</td><td><b>'+d.finalA+'</b></td></tr>';
+    html += '<tr><td>'+r.B+': '+d.baseB+'+'+r.date+'</td><td><b>'+d.finalB+'</b></td></tr></table>';
   }
-  \( ("output").innerHTML=html; \)("output").classList.remove("hidden");
+  $("output").innerHTML = html;
+  $("output").classList.remove("hidden");
 }
 
 function loadHistory(){
-  const user=getUser();
-  const key=user?"rokHistory_"+cleanName(user.name):"rokMatchHistory";
-  const h=JSON.parse(localStorage.getItem(key)||"[]");
-  if(!h.length){$("history").innerHTML='<p class="note">Hakuna historia.</p>';return}
-  \( ("history").innerHTML=h.map((x,i)=>`<div class="history-item"><div><b> \){x.A} vs ${x.B}</b> · \( {x.date}<br><span class="note"> \){x.winner?"Mshindi: "+x.winner:"Hakuna mshindi"}</span></div><button class="btn btn-secondary btn-small" onclick="deleteItem(${i})">✕</button></div>`).join("");
+  const user = getUser();
+  const key = user ? "rokHistory_"+cleanName(user.name) : "rokMatchHistory";
+  const h = JSON.parse(localStorage.getItem(key)||"[]");
+  if(!h.length){ $("history").innerHTML = '<p class="note">Hakuna historia.</p>'; return; }
+  let html = "";
+  h.forEach((x,i) => {
+    html += '<div class="history-item"><div><b>'+x.A+' vs '+x.B+'</b> · '+x.date+'<br><span class="note">'+(x.winner?"Mshindi: "+x.winner:"Hakuna mshindi")+'</span></div>';
+    html += '<button class="btn btn-secondary btn-small" onclick="deleteItem('+i+')">✕</button></div>';
+  });
+  $("history").innerHTML = html;
 }
 function deleteItem(i){
-  const user=getUser();const key=user?"rokHistory_"+cleanName(user.name):"rokMatchHistory";
-  let h=JSON.parse(localStorage.getItem(key)||"[]");h.splice(i,1);localStorage.setItem(key,JSON.stringify(h));loadHistory();
+  const user = getUser();
+  const key = user ? "rokHistory_"+cleanName(user.name) : "rokMatchHistory";
+  let h = JSON.parse(localStorage.getItem(key)||"[]");
+  h.splice(i,1);
+  localStorage.setItem(key, JSON.stringify(h));
+  loadHistory();
 }
-window.deleteItem=deleteItem;
+window.deleteItem = deleteItem;
 
 function renderQuickTeams(){
-  \( ("quickTeams").innerHTML=popularTeams.map(t=>`<button type="button" onclick="fillTeam(' \){t}')">${t}</button>`).join("");
+  let html = "";
+  popularTeams.forEach(t => {
+    html += '<button type="button" onclick="fillTeam(\''+t+'\')">'+t+'</button>';
+  });
+  $("quickTeams").innerHTML = html;
 }
 function fillTeam(name){
-  if(!\( ("teamA").value) \)("teamA").value=name;
-  else if(!\( ("teamB").value) \)("teamB").value=name;
-  else $("teamA").value=name;
+  if(!$("teamA").value) $("teamA").value = name;
+  else if(!$("teamB").value) $("teamB").value = name;
+  else $("teamA").value = name;
 }
 
-$("doRegister").onclick=()=>{
-  const name=$("regName").value.trim();
-  if(!name||name.length<2){alert("Andika jina.");return}
-  setUser({name,phone:$("regPhone").value.trim(),registeredAt:Date.now()});
+$("doRegister").onclick = () => {
+  const name = $("regName").value.trim();
+  if(!name || name.length < 2){ alert("Andika jina."); return; }
+  setUser({name, phone: $("regPhone").value.trim(), registeredAt: Date.now()});
   showMain();
 };
-$("logoutBtn").onclick=()=>{if(confirm("Unataka kutoka?")){clearUser();showMain()}};
+$("logoutBtn").onclick = () => { if(confirm("Unataka kutoka?")){ clearUser(); showMain(); } };
 
-$("matchDate").value=new Date().getDate();
-$("analyse").onclick=()=>{
+$("matchDate").value = new Date().getDate();
+$("analyse").onclick = () => {
   try{
-    const r=run(\( ("teamA").value, \)("teamB").value,Number($("matchDate").value));
+    const r = run($("teamA").value, \( ("teamB").value, Number( \)("matchDate").value));
     render(r);
-    const user=getUser();const key=user?"rokHistory_"+cleanName(user.name):"rokMatchHistory";
-    let h=JSON.parse(localStorage.getItem(key)||"[]");
-    h.unshift({A:r.A,B:r.B,date:r.date,winner:r.winner||null});
-    localStorage.setItem(key,JSON.stringify(h.slice(0,50)));
+    const user = getUser();
+    const key = user ? "rokHistory_"+cleanName(user.name) : "rokMatchHistory";
+    let h = JSON.parse(localStorage.getItem(key)||"[]");
+    h.unshift({A:r.A, B:r.B, date:r.date, winner:r.winner||null});
+    localStorage.setItem(key, JSON.stringify(h.slice(0,50)));
     loadHistory();
     $("output").scrollIntoView({behavior:"smooth"});
-  }catch(e){alert(e.message)}
+  }catch(e){ alert(e.message); }
 };
-$("clearHistory").onclick=()=>{
+$("clearHistory").onclick = () => {
   if(confirm("Futa historia?")){
-    const user=getUser();const key=user?"rokHistory_"+cleanName(user.name):"rokMatchHistory";
-    localStorage.removeItem(key);loadHistory();
+    const user = getUser();
+    const key = user ? "rokHistory_"+cleanName(user.name) : "rokMatchHistory";
+    localStorage.removeItem(key);
+    loadHistory();
   }
 };
-if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost"))
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost"))
   navigator.serviceWorker.register("./sw.js").catch(()=>{});
 
-renderQuickTeams();showMain();
+renderQuickTeams();
+showMain();
 </script>
 </body>
-        </html>
+</html>
